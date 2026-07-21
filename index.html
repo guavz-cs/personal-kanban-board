@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Personal Kanban Board</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main>
+            <h1>Personal Kanban Board</h1>
+            
+            <div class="task-input">
+                <input type="text" id="task" placeholder="Enter a task...">
+                <button id="add">Add Task</button>
+            </div>
+
+            <div>
+                <div id="todo-column">
+                    <h2>To Do</h2>
+                    <div id="todo-list"></div>
+                </div>
+
+                <div id="progress-column">
+                    <h2>In Progress</h2>
+                    <div id="progress-list"></div>
+                </div>
+
+                <div id="done-column">
+                    <h2>Done</h2>
+                    <div id="done-list"></div>
+                </div>
+            </div>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
