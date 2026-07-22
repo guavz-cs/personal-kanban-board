@@ -1,4 +1,4 @@
-const tasks = [
+let tasks = [
     {
         id: 1,
         title: "Learn JavaScript",
@@ -32,16 +32,22 @@ function validInput(title) {
 
 function handleAdd() {
     const title = input.value.trim();
-    const task = validInput(title);
+    const isValid = validInput(title);
     const maxId = tasks.reduce((max, task) => Math.max(max, task.id), 0);
-    if(task){
-        tasks.push({
-            id: maxId + 1,
-            title: title,
-            status: "to-do"
-        });
-        input.value = "";
+    if(!isValid){
+        return;
     }
+    tasks.push({
+        id: maxId + 1,
+        title: title,
+        status: "to-do"
+    });
+    input.value = "";
+    renderBoard();
+}
+
+function handleDelete(id) {
+    tasks = tasks.filter(task => task.id !== id);
     renderBoard();
 }
 
@@ -53,10 +59,18 @@ function clearBoard() {
     doneDiv.innerHTML = "";
 }
 
-function renderTask(title, div) {
+function renderTask(task, div) {
+    const taskCard = document.createElement("div");
     const p = document.createElement("p");
-    p.textContent = title;
-    div.appendChild(p);
+    p.textContent = task.title;
+
+    const btn = document.createElement("button");
+    btn.textContent = "Delete";
+    btn.addEventListener("click", () => handleDelete(task.id));
+
+    taskCard.append(p, btn);
+
+    div.appendChild(taskCard);
 }
 
 function renderBoard() {
@@ -64,11 +78,11 @@ function renderBoard() {
 
     for(const task of tasks) {
         if(task.status === "to-do") {
-            renderTask(task.title, todoDiv);
+            renderTask(task, todoDiv);
         } else if(task.status === "in-progress") {
-            renderTask(task.title, progressDiv);
+            renderTask(task, progressDiv);
         } else if(task.status === "done") {
-            renderTask(task.title, doneDiv);
+            renderTask(task, doneDiv);
         }
     }
 }
