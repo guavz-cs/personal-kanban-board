@@ -8,23 +8,23 @@
         <main>
             <h1>Personal Kanban Board</h1>
             
-            <div class="task-input">
+            <div class="input-container">
                 <input type="text" id="task" placeholder="Enter a task...">
                 <button id="add">Add Task</button>
             </div>
 
-            <div>
-                <div id="todo-column">
+            <div class="board">
+                <div id="todo-column" class="column">
                     <h2>To Do</h2>
                     <div id="todo-list"></div>
                 </div>
 
-                <div id="progress-column">
+                <div id="progress-column" class="column">
                     <h2>In Progress</h2>
                     <div id="progress-list"></div>
                 </div>
 
-                <div id="done-column">
+                <div id="done-column" class="column">
                     <h2>Done</h2>
                     <div id="done-list"></div>
                 </div>

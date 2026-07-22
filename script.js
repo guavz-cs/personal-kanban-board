@@ -80,9 +80,10 @@ function clearBoard() {
     doneDiv.innerHTML = "";
 }
 
-function createButton(text, onClick){
+function createButton(text, onClick, className){
     const button = document.createElement("button");
     button.textContent = text;
+    button.classList.add(className);
     if(typeof onClick === "function"){
         button.addEventListener("click", onClick);
     }
@@ -91,22 +92,28 @@ function createButton(text, onClick){
 
 function renderTask(task, div) {
     const taskCard = document.createElement("div");
+    taskCard.classList.add("task-card");
+
+    const buttonContainer = document.createElement("div");
+    buttonContainer.classList.add("task-buttons");
+
     const p = document.createElement("p");
     p.textContent = task.title;
 
-    const btnDelete = createButton("Delete", () => handleDelete(task.id));
-    const btnTodo = createButton("To Do", () => handleMove(task.id, "to-do"));
-    const btnProgress = createButton("In Progress", () => handleMove(task.id, "in-progress"));
-    const btnDone = createButton("Done", () => handleMove(task.id, "done"));
+    const btnDelete = createButton("Delete", () => handleDelete(task.id), "delete-btn");
+    const btnTodo = createButton("To Do", () => handleMove(task.id, "to-do"), "move-btn");
+    const btnProgress = createButton("In Progress", () => handleMove(task.id, "in-progress"), "move-btn");
+    const btnDone = createButton("Done", () => handleMove(task.id, "done"), "move-btn");
 
     if(task.status === STATUS.TODO) {
-        taskCard.append(p, btnProgress, btnDelete);
+        buttonContainer.append(btnProgress, btnDelete);
     } else if(task.status === STATUS.IN_PROGRESS) {
-        taskCard.append(p, btnTodo, btnDelete, btnDone);
+        buttonContainer.append(btnTodo, btnDelete, btnDone);
     } else if(task.status === STATUS.DONE) {
-        taskCard.append(p, btnProgress, btnDelete);
+        buttonContainer.append(btnProgress, btnDelete);
     }
 
+    taskCard.append(p, buttonContainer);
     div.appendChild(taskCard);
 }
 
