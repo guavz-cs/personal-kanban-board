@@ -51,6 +51,15 @@ function handleDelete(id) {
     renderBoard();
 }
 
+function handleMove(id, newStatus) {
+    const task = tasks.find(task => task.id === id);
+    if(!task)
+        return;
+
+    task.status = newStatus;
+    renderBoard();
+}
+
 addBtn.addEventListener("click", handleAdd);
 
 function clearBoard() {
@@ -59,16 +68,32 @@ function clearBoard() {
     doneDiv.innerHTML = "";
 }
 
+function createButton(text, onClick){
+    const button = document.createElement("button");
+    button.textContent = text;
+    if(typeof onClick === "function"){
+        button.addEventListener("click", () => onClick());
+    }
+    return button;
+}
+
 function renderTask(task, div) {
     const taskCard = document.createElement("div");
     const p = document.createElement("p");
     p.textContent = task.title;
 
-    const btn = document.createElement("button");
-    btn.textContent = "Delete";
-    btn.addEventListener("click", () => handleDelete(task.id));
-
-    taskCard.append(p, btn);
+    const btnDelete = createButton("Delete", () => handleDelete(task.id));
+    const btnTodo = createButton("To Do", () => handleMove(task.id, "to-do"));
+    const btnProgress = createButton("In Progress", () => handleMove(task.id, "in-progress"));
+    const btnDone = createButton("Done", () => handleMove(task.id, "done"));
+    
+    if(task.status === "to-do") {
+        taskCard.append(p, btnProgress, btnDelete);
+    } else if(task.status === "in-progress") {
+        taskCard.append(p, btnTodo, btnDelete, btnDone);
+    } else if(task.status === "done") {
+        taskCard.append(p, btnProgress, btnDelete);
+    }
 
     div.appendChild(taskCard);
 }
