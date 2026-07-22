@@ -1,18 +1,24 @@
+const STATUS = {
+    TODO: "to-do",
+    IN_PROGRESS: "in-progress",
+    DONE: "done"
+};
+
 let tasks = [
     {
         id: 1,
         title: "Learn JavaScript",
-        status: "to-do"
+        status: STATUS.TODO
     }, 
     {
         id: 2,
         title: "Build Portfolio",
-        status: "in-progress"
+        status: STATUS.IN_PROGRESS
     },
     {
         id: 3,
         title: "Learn Git",
-        status: "done"
+        status: STATUS.DONE
     }
 ];
 
@@ -22,8 +28,14 @@ const doneDiv = document.getElementById("done-list");
 const input = document.getElementById("task");
 const addBtn = document.getElementById("add");
 
+const columns = {
+    "to-do": todoDiv,
+    "in-progress": progressDiv,
+    "done": doneDiv
+};
+
 function validInput(title) {
-    if(title === ""){
+    if(title.trim() === ""){
         alert("Task title cannot be empty, please enter a title.");
         return false;
     }
@@ -72,7 +84,7 @@ function createButton(text, onClick){
     const button = document.createElement("button");
     button.textContent = text;
     if(typeof onClick === "function"){
-        button.addEventListener("click", () => onClick());
+        button.addEventListener("click", onClick);
     }
     return button;
 }
@@ -86,12 +98,12 @@ function renderTask(task, div) {
     const btnTodo = createButton("To Do", () => handleMove(task.id, "to-do"));
     const btnProgress = createButton("In Progress", () => handleMove(task.id, "in-progress"));
     const btnDone = createButton("Done", () => handleMove(task.id, "done"));
-    
-    if(task.status === "to-do") {
+
+    if(task.status === STATUS.TODO) {
         taskCard.append(p, btnProgress, btnDelete);
-    } else if(task.status === "in-progress") {
+    } else if(task.status === STATUS.IN_PROGRESS) {
         taskCard.append(p, btnTodo, btnDelete, btnDone);
-    } else if(task.status === "done") {
+    } else if(task.status === STATUS.DONE) {
         taskCard.append(p, btnProgress, btnDelete);
     }
 
@@ -102,13 +114,7 @@ function renderBoard() {
     clearBoard();
 
     for(const task of tasks) {
-        if(task.status === "to-do") {
-            renderTask(task, todoDiv);
-        } else if(task.status === "in-progress") {
-            renderTask(task, progressDiv);
-        } else if(task.status === "done") {
-            renderTask(task, doneDiv);
-        }
+        renderTask(task, columns[task.status]);
     }
 }
 
